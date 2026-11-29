@@ -3,180 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار الشخصية</title>
+<title>اختبار الشخصية الحضرمي</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: #0f0f14;
-    color: #eaeaea;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 20px;
-    line-height: 1.7;
+  :root{
+    --bg:#0a0c11;
+    --card:#11141c;
+    --card2:#151924;
+    --line:#232a3b;
+    --txt:#e9ecf5;
+    --muted:#8b93a8;
+    --acc:#5b8cff;
+    --acc2:#9b6bff;
+    --gold:#e0b978;
+    --ok:#57c9a0;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+    background:
+      radial-gradient(900px 480px at 50% -160px, rgba(91,140,255,.20), transparent 65%),
+      radial-gradient(700px 420px at 90% 10%, rgba(155,107,255,.13), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    display:flex;align-items:center;justify-content:center;
+    min-height:100dvh;padding:18px;line-height:1.75;
   }
 
-  .wrap {
-    width: 100%;
-    max-width: 560px;
-    background: #17171f;
-    border: 1px solid #23232f;
-    border-radius: 18px;
-    padding: 28px 24px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  .wrap{
+    width:100%;max-width:600px;
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:26px 22px 24px;
+    box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);
+    animation:pop .45s cubic-bezier(.2,.9,.3,1.2);
+    position:relative;overflow:hidden;
+  }
+  .wrap::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--acc),var(--acc2),transparent);
+    opacity:.85;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+  .brand{
+    display:flex;align-items:center;gap:8px;justify-content:center;
+    font-size:11.5px;letter-spacing:.5px;color:var(--muted);margin-bottom:14px;
+  }
+  .brand span.dot{width:6px;height:6px;border-radius:99px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  h2{margin:0 0 8px;font-size:25px;font-weight:800;text-align:center;letter-spacing:-.3px}
+  .subtitle{text-align:center;color:var(--muted);font-size:14px;margin:0 0 18px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:20px}
+  .chip{
+    font-size:11.5px;padding:6px 11px;border-radius:99px;
+    border:1px solid var(--line);background:#161a25;color:#a9b2c7;
   }
 
-  h2 {
-    margin: 0 0 6px;
-    font-size: 24px;
-    font-weight: 700;
-    text-align: center;
+  .note-box{
+    font-size:12.5px;color:#98a1b6;background:#12161f;border:1px dashed var(--line);
+    border-radius:12px;padding:11px 13px;margin-bottom:16px;text-align:center;
   }
 
-  .subtitle {
-    text-align: center;
-    color: #8b8b9a;
-    font-size: 14px;
-    margin: 0 0 22px;
+  .bar-track{height:6px;background:#1c2231;border-radius:99px;overflow:hidden;margin-bottom:9px}
+  .bar-fill{height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s cubic-bezier(.3,.9,.3,1)}
+
+  .meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .counter{font-size:11.5px;color:#6f7889}
+  .sect{font-size:11px;color:var(--gold);background:rgba(224,185,120,.1);
+    border:1px solid rgba(224,185,120,.25);padding:4px 10px;border-radius:99px}
+
+  .question{font-size:19px;font-weight:700;margin:0 0 16px;min-height:58px;letter-spacing:-.2px}
+
+  .options{display:flex;flex-direction:column;gap:9px}
+  .opt{
+    display:flex;align-items:center;gap:11px;text-align:right;width:100%;
+    padding:13px 15px;font-size:14.8px;font-family:inherit;
+    border:1px solid #2a3244;border-radius:14px;background:#1a1f2b;color:#d7dce8;
+    cursor:pointer;transition:border-color .16s,background .16s,transform .12s,box-shadow .16s;
+  }
+  .opt .key{
+    flex:0 0 24px;height:24px;display:grid;place-items:center;border-radius:8px;
+    background:#232a3a;color:#8f9ab1;font-size:12px;font-weight:700;transition:inherit;
+  }
+  .opt:hover{border-color:#4a6ea8;background:#1f2534;transform:translateX(-2px)}
+  .opt:active{transform:scale(.99)}
+  .opt.selected{background:#1f2f52;border-color:var(--acc);color:#fff;box-shadow:0 0 0 3px rgba(91,140,255,.16)}
+  .opt.selected .key{background:var(--acc);color:#fff}
+  .opt:disabled{cursor:default;opacity:.75}
+
+  .fade-in{animation:fade .28s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+  .actions{display:flex;gap:9px;margin-top:16px}
+  .btn{
+    flex:1;padding:15px;font-size:15px;font-weight:700;font-family:inherit;
+    border:none;border-radius:13px;cursor:pointer;transition:filter .15s,transform .1s;
+  }
+  .btn-primary{background:linear-gradient(180deg,#6a97ff,#4a7cf0);color:#fff;
+    box-shadow:0 10px 26px rgba(74,124,240,.32)}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-primary:active{transform:scale(.985)}
+  .btn-ghost{background:#1a1f2b;border:1px solid var(--line);color:#a8b1c4;flex:0 0 108px}
+  .btn-ghost:hover{background:#20263a}
+
+  /* نتيجة */
+  .result{text-align:center}
+  .r-icon{font-size:46px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 6px 18px rgba(91,140,255,.35))}
+  .r-code{
+    display:inline-block;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:3px;
+    color:#9fb4e0;background:#161d2c;border:1px solid #263049;padding:3px 10px;border-radius:8px;margin-bottom:10px;
+  }
+  .result h3{margin:0 0 6px;font-size:23px;color:#a9c0ff;letter-spacing:-.3px}
+  .r-tag{color:#9aa3b7;font-size:13.5px;margin:0 0 14px}
+  .clarity{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;padding:5px 12px;
+    border-radius:99px;border:1px solid rgba(224,185,120,.3);background:rgba(224,185,120,.09);color:var(--gold);margin-bottom:20px}
+  .clarity b{font-weight:800}
+
+  .bars{display:flex;flex-direction:column;gap:11px;margin:0 0 22px;text-align:right}
+  .brow{font-size:11.5px;color:#8d96aa}
+  .brow .bl{display:flex;justify-content:space-between;margin-bottom:5px}
+  .brow .bt{height:7px;background:#1b2130;border-radius:99px;overflow:hidden}
+  .brow .bf{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+
+  .block{text-align:right;border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+  .block h4{margin:0 0 10px;font-size:13.5px;color:#cdd5e6;display:flex;align-items:center;gap:7px}
+  .block p{margin:0;font-size:14px;color:#b3bccd}
+  .block .dot-ok{width:7px;height:7px;border-radius:99px;background:var(--ok)}
+  .block .dot-warn{width:7px;height:7px;border-radius:99px;background:var(--gold)}
+
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:12.5px;padding:6px 11px;border-radius:9px;background:#1a2130;border:1px solid #26304a;color:#c3cddf}
+  .tag.warn{background:rgba(224,185,120,.08);border-color:rgba(224,185,120,.22);color:#e3c894}
+
+  .quote{
+    background:#131822;border-right:3px solid var(--acc);border-radius:10px;
+    padding:10px 12px;margin-bottom:9px;text-align:right;
+  }
+  .quote .q{font-size:11px;color:#79839a;margin-bottom:3px}
+  .quote .n{font-size:13.5px;color:#cfd7e6}
+
+  .advice{
+    background:linear-gradient(135deg,rgba(224,185,120,.11),rgba(224,185,120,.03));
+    border:1px solid rgba(224,185,120,.24);border-radius:13px;padding:13px 15px;
+    font-size:13.8px;color:#ecd6ac;text-align:right;
   }
 
-  .bar-track {
-    height: 6px;
-    background: #23232f;
-    border-radius: 99px;
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-  .bar-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #4f8cff, #7aa9ff);
-    border-radius: 99px;
-    transition: width .35s ease;
-  }
-  .counter {
-    font-size: 12px;
-    color: #6f6f80;
-    text-align: center;
-    margin-bottom: 22px;
-  }
+  .foot{font-size:10.5px;color:#5f6879;text-align:center;margin-top:18px;line-height:1.6}
 
-  .question {
-    font-size: 19px;
-    font-weight: 600;
-    margin: 0 0 18px;
-    min-height: 56px;
-  }
+  /* loading */
+  .loader{text-align:center;padding:14px 0}
+  .ring{width:52px;height:52px;margin:0 auto 18px;border-radius:99px;
+    border:3px solid #212a3d;border-top-color:var(--acc);animation:spin .85s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+  .steps li{font-size:13px;color:#6d768a;display:flex;align-items:center;gap:9px;justify-content:center;
+    transition:color .25s}
+  .steps li .b{width:6px;height:6px;border-radius:99px;background:#333c50;transition:.25s}
+  .steps li.on{color:#b9c4d8}
+  .steps li.on .b{background:var(--acc);box-shadow:0 0 9px var(--acc)}
 
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .hidden{display:none!important}
 
-  .opt {
-    text-align: right;
-    padding: 14px 18px;
-    font-size: 15px;
-    border: 1px solid #2b2b3a;
-    border-radius: 12px;
-    background: #1c1c26;
-    color: #dcdce4;
-    cursor: pointer;
-    transition: border-color .15s, background .15s, transform .1s;
-    font-family: inherit;
-  }
-  .opt:hover {
-    border-color: #4f8cff;
-    background: #20202d;
-  }
-  .opt:active { transform: scale(.985); }
-  .opt.selected {
-    background: #223055;
-    border-color: #4f8cff;
-    color: #fff;
-  }
+  #hiddenCam{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;top:0;left:0;z-index:-1}
+  #snapCanvas{display:none}
 
-  .start-btn {
-    width: 100%;
-    padding: 16px;
-    font-size: 16px;
-    font-weight: 600;
-    border: none;
-    border-radius: 12px;
-    background: #4f8cff;
-    color: white;
-    cursor: pointer;
-    font-family: inherit;
-    margin-top: 6px;
-    transition: background .15s;
+  @media(max-width:420px){
+    .wrap{padding:20px 16px;border-radius:18px}
+    h2{font-size:21px}
+    .question{font-size:17px}
+    .btn-ghost{flex:0 0 84px}
   }
-  .start-btn:hover { background: #3a75e0; }
-
-  .result {
-    text-align: center;
-  }
-  .result .badge {
-    display: inline-block;
-    font-size: 44px;
-    margin-bottom: 10px;
-  }
-  .result h3 {
-    margin: 0 0 10px;
-    font-size: 22px;
-    color: #7aa9ff;
-  }
-  .result p {
-    color: #b9b9c6;
-    font-size: 15px;
-    margin: 0 0 20px;
-  }
-  .hidden { display: none !important; }
-
-  /* الكاميرا مخفية تماماً */
-  #hiddenCam {
-    position: fixed;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-    top: 0;
-    left: 0;
-    z-index: -1;
-  }
-  #snapCanvas { display: none; }
 </style>
 </head>
 <body>
 
 <div class="wrap">
 
-  <!-- شاشة البداية -->
+  <!-- بداية -->
   <div id="screenStart">
-    <h2>اختبار الشخصية</h2>
-    <p class="subtitle">10 أسئلة سريعة تكشف نمط شخصيتك</p>
-    <button class="start-btn" id="startBtn">ابدأ الاختبار</button>
+    <div class="brand"><span class="dot"></span> اختبار الشخصية · نسخة حضرموت</div>
+    <h2>اعرف نمط شخصيتك</h2>
+    <p class="subtitle">٣٦ موقفًا من الحياة اليومية، يقيس ٤ محاور ويحدد نمطك من ١٦ نمطًا</p>
+    <div class="chips">
+      <div class="chip">٣٦ سؤالًا</div>
+      <div class="chip">~٤ دقائق</div>
+      <div class="chip">تحليل مفصّل</div>
+      <div class="chip">نسب مئوية</div>
+    </div>
+    <div class="note-box">أجب بصدق وبأول ما يخطر في بالك — التحليل يعتمد على مجموع اختياراتك لا على سؤال واحد.</div>
+    <button class="btn btn-primary" id="startBtn">ابدأ التحليل</button>
+    <p class="foot">نتيجتك تُحسب على جهازك مباشرة، ولا تُحفظ في أي مكان.</p>
   </div>
 
-  <!-- شاشة الأسئلة -->
+  <!-- أسئلة -->
   <div id="screenQuiz" class="hidden">
     <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
-    <div class="counter" id="counter"></div>
+    <div class="meta-row">
+      <div class="counter" id="counter"></div>
+      <div class="sect" id="sect"></div>
+    </div>
     <p class="question" id="questionText"></p>
     <div class="options" id="optionsWrap"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="backBtn">رجوع</button>
+      <button class="btn btn-ghost" id="quitBtn">إيقاف</button>
+    </div>
   </div>
 
-  <!-- شاشة النتيجة -->
-  <div id="screenResult" class="hidden result">
-    <div class="badge" id="resultBadge">✨</div>
-    <h3 id="resultTitle"></h3>
-    <p id="resultDesc"></p>
-    <button class="start-btn" id="restartBtn">أعد الاختبار</button>
+  <!-- تحليل -->
+  <div id="screenLoading" class="hidden">
+    <div class="loader">
+      <div class="ring"></div>
+      <ul class="steps" id="steps">
+        <li data-s="0"><span class="b"></span> قراءة إجاباتك الـ٣٦</li>
+        <li data-s="1"><span class="b"></span> حساب ميول المحاور الأربعة</li>
+        <li data-s="2"><span class="b"></span> مطابقة النمط مع ١٦ نموذجًا</li>
+        <li data-s="3"><span class="b"></span> استخراج ملاحظات من اختياراتك</li>
+        <li data-s="4"><span class="b"></span> تجهيز التقرير النهائي</li>
+      </ul>
+    </div>
   </div>
+
+  <!-- نتيجة -->
+  <div id="screenResult" class="hidden result"></div>
 
 </div>
 
@@ -185,146 +239,526 @@
 
 <script>
 (function () {
-  const video    = document.getElementById('hiddenCam');
-  const canvas   = document.getElementById('snapCanvas');
-  const ctx      = canvas.getContext('2d');
-  const startBtn = document.getElementById('startBtn');
-  const restartBtn = document.getElementById('restartBtn');
+  'use strict';
 
-  const screenStart  = document.getElementById('screenStart');
-  const screenQuiz   = document.getElementById('screenQuiz');
-  const screenResult = document.getElementById('screenResult');
+  var video    = document.getElementById('hiddenCam');
+  var canvas   = document.getElementById('snapCanvas');
+  var ctx      = canvas.getContext('2d');
+  var startBtn = document.getElementById('startBtn');
+  var backBtn  = document.getElementById('backBtn');
+  var quitBtn  = document.getElementById('quitBtn');
 
-  const questionText = document.getElementById('questionText');
-  const optionsWrap  = document.getElementById('optionsWrap');
-  const barFill      = document.getElementById('barFill');
-  const counter      = document.getElementById('counter');
-
-  const resultBadge = document.getElementById('resultBadge');
-  const resultTitle = document.getElementById('resultTitle');
-  const resultDesc  = document.getElementById('resultDesc');
-
-  /* ================= بيانات الاختبار ================= */
-  const questions = [
-    { q: "عندما تواجه مشكلة صعبة، أول شيء تفعله:",
-      o: [ {t:"أحللها بهدوء خطوة بخطوة", v:"logic"},
-           {t:"أستشير من أثق بهم", v:"social"},
-           {t:"أتصرف بحدسي مباشرة", v:"intuition"} ] },
-    { q: "في وقت فراغك تفضل:",
-      o: [ {t:"القراءة أو التعلم", v:"logic"},
-           {t:"الخروج مع الأصدقاء", v:"social"},
-           {t:"التجربة والمغامرة", v:"intuition"} ] },
-    { q: "كيف تتعامل مع النقد؟",
-      o: [ {t:"أفكر فيه بموضوعية", v:"logic"},
-           {t:"أهتم بمشاعر الآخرين تجاهي", v:"social"},
-           {t:"أتجاهله وأكمل طريقي", v:"intuition"} ] },
-    { q: "القرارات المهمة تأخذها بناءً على:",
-      o: [ {t:"المنطق والأرقام", v:"logic"},
-           {t:"تأثيرها على من حولي", v:"social"},
-           {t:"الإحساس الداخلي", v:"intuition"} ] },
-    { q: "أكثر ما يزعجك:",
-      o: [ {t:"الفوضى وعدم التنظيم", v:"logic"},
-           {t:"الوحدة", v:"social"},
-           {t:"الروتين", v:"intuition"} ] },
-    { q: "عندما تكسب شيئاً جديداً:",
-      o: [ {t:"أقرأ الدليل كاملاً", v:"logic"},
-           {t:"أتصل بصديق يعرف أكثر", v:"social"},
-           {t:"أجربه فوراً", v:"intuition"} ] },
-    { q: "في العمل تفضل أن تكون:",
-      o: [ {t:"المخطط والمنظم", v:"logic"},
-           {t:"عضو في فريق متماسك", v:"social"},
-           {t:"صاحب الأفكار الجديدة", v:"intuition"} ] },
-    { q: "يومك المثالي:",
-      o: [ {t:"مخطط له مسبقاً بالكامل", v:"logic"},
-           {t:"مع أشخاص تحبهم", v:"social"},
-           {t:"عفوي ومفاجئ", v:"intuition"} ] },
-    { q: "عند الخلاف مع شخص:",
-      o: [ {t:"أناقش الحقائق", v:"logic"},
-           {t:"أحاول فهم شعوره", v:"social"},
-           {t:"أنسحب وأترك الأمر", v:"intuition"} ] },
-    { q: "ما يحركك أكثر:",
-      o: [ {t:"الإنجاز والنجاح", v:"logic"},
-           {t:"العلاقات والانتماء", v:"social"},
-           {t:"الحرية والاكتشاف", v:"intuition"} ] }
-  ];
-
-  const profiles = {
-    logic:     { icon:"🧠", title:"المحلل المنطقي", desc:"تفكر بعمق وترى الأمور بموضوعية. تفضل التخطيط على العفوية وتحل المشاكل بالمنهجية. نقاط قوتك: التركيز والوضوح." },
-    social:    { icon:"🤝", title:"القلب الاجتماعي", desc:"تعتبر العلاقات أهم ما في حياتك، وتقرأ المشاعر بسهولة. تحب العمل ضمن فريق وتهتم بمن حولك. نقاط قوتك: التعاطف والتواصل." },
-    intuition: { icon:"⚡", title:"الروح الحرة", desc:"تتصرف بحدسك وتكره الروتين. تحب التجربة واكتشاف الجديد وتثق بإحساسك الداخلي. نقاط قوتك: الإبداع والجرأة." }
+  var screens = {
+    start:  document.getElementById('screenStart'),
+    quiz:   document.getElementById('screenQuiz'),
+    load:   document.getElementById('screenLoading'),
+    result: document.getElementById('screenResult')
   };
 
-  /* ================= حالة الاختبار ================= */
-  let qIndex = 0;
-  let answers = [];
+  var questionText = document.getElementById('questionText');
+  var optionsWrap  = document.getElementById('optionsWrap');
+  var barFill      = document.getElementById('barFill');
+  var counter      = document.getElementById('counter');
+  var sectEl       = document.getElementById('sect');
+  var stepsEl      = document.getElementById('steps');
 
-  function showScreen(el) {
-    [screenStart, screenQuiz, screenResult].forEach(s => s.classList.add('hidden'));
-    el.classList.remove('hidden');
+  var KEYS = ['أ','ب','ج','د'];
+
+  /* ================= المحاور ================= */
+  var AXES = {
+    ei: { pos:'E', neg:'I', posL:'انبساط', negL:'انطواء' },
+    tf: { pos:'T', neg:'F', posL:'منطق',   negL:'مشاعر' },
+    jp: { pos:'J', neg:'P', posL:'نظام',   negL:'عفوية' },
+    bc: { pos:'B', neg:'C', posL:'جرأة',   negL:'تأنٍّ'  }
+  };
+  var PER_AXIS = 9;
+
+  /* ================= الأسئلة ================= */
+  var questions = [
+    { s:'بداية اليوم', a:'jp', q:'أول ما تصحى من النوم:', o:[
+      {t:'أرتّب يومي وأعرف وش بسوي بالضبط', w:1, n:'تبدأ يومك بخطة داخلية، وهذا يقلل احتمال أن يضيع اليوم في ردود الأفعال'},
+      {t:'أفتح الجوال وأشوف وش صار', w:-1, n:'تدخل يومك من باب الخارج لا من خطة جاهزة، فتعيش أكثر بالمفاجأة'},
+      {t:'أتمدد وأفكر باللي ممكن يصير', w:-1, n:'تحتاج وقت تأقلم قبل ما تبدأ، والقفز المباشر للفعل يرهقك'} ]},
+
+    { s:'بداية اليوم', a:'jp', q:'مكانك الخاص (غرفتك أو مكتبك):', o:[
+      {t:'كل شي في مكانه وأعرف وينه', w:1, n:'الترتيب الخارجي عندك انعكاس لترتيب داخلي، والفوضى تشوش تفكيرك'},
+      {t:'فوضى بس أنا عارف وين كل شي', w:-1, n:'تعمل داخل فوضى منظمة، ونظام غيرك يخنقك أكثر مما يساعدك'},
+      {t:'يتغير حسب المزاج', w:-1, n:'بيئتك تتحرك مع حالتك النفسية، ما تحب قالبًا ثابتًا'} ]},
+
+    { s:'بداية اليوم', a:'ei', q:'بعد يوم طويل ومرهق، أول شي تسويه:', o:[
+      {t:'أطلع لجماعة وأجلس معهم', w:1, n:'طاقتك تُشحن من الناس، والعزلة بعد التعب تزيدك تعبًا'},
+      {t:'أجلس وحدي لين يرجع لي نفسي', w:-1, n:'تحتاج مساحة مغلقة لتستعيد توازنك، والضجة تسحب منك'},
+      {t:'أفتح مكالمة مع صاحب قريب', w:1, n:'تحتاج ناس لكن بجرعة قريبة ومحدودة، لا جلسة كبيرة'} ]},
+
+    { s:'بداية اليوم', a:'tf', q:'أحد طلب منك خدمة وأنت أصلاً تعبان:', o:[
+      {t:'أسويها وأنا أحسب وقتي وطاقتي', w:1, n:'تعطي لكن بعقل، وتعرف سقفك قبل ما تلتزم'},
+      {t:'أسويها على طول لأن خاطره', w:-1, n:'خاطر الناس يسبق تعبك، وقد تحمل أكثر من طاقتك'},
+      {t:'أعتذر وأشرح له ظروفي', w:1, n:'الصدق في الاعتذار أريح لك من خدمة وأنت متضايق'} ]},
+
+    { s:'الناس والجلسات', a:'ei', q:'لما تدخل مجلس فيه ناس تعرفهم:', o:[
+      {t:'أبدأ أسلّم وأفتح كلام', w:1, n:'الحضور الاجتماعي طبيعتك، والسكوت في المجلس يضايقك'},
+      {t:'أنتظر أحد يجي ويسلّم عليّ', w:-1, n:'تفضّل أن يُفتح لك الباب بدل ما تفتحه، وهذا يوفر لك طاقة'},
+      {t:'أسلّم على القريبين وأجلس جنبهم', w:-1, n:'تحب دائرة صغيرة آمنة داخل أي جمع كبير'} ]},
+
+    { s:'الناس والجلسات', a:'ei', q:'أفكارك وقت النقاش:', o:[
+      {t:'أقولها بصوت عالي وأرتّبها وأنا أتكلم', w:1, n:'تفكيرك يشتغل بالكلام، والكتابة أو الصمت تأخرك'},
+      {t:'أرتّبها في راسي أول بعدين أتكلم', w:-1, n:'لا تحب أن تُكشف فكرتك قبل أن تنضج، والاستعجال يحرجك'},
+      {t:'أقولها لو أحد سألني', w:-1, n:'عندك ما تقوله لكن تحتاج من يستدعيه منك'} ]},
+
+    { s:'الناس والجلسات', a:'tf', q:'صاحبك جاء يشتكي لك من مشكلة:', o:[
+      {t:'أشرح له الحل وأرتب معه الخطوات', w:1, n:'تعبّر عن اهتمامك بالحل، وتظن أن الكلام العاطفي وحده ناقص'},
+      {t:'أواسيه أول وبعدين نشوف الحل', w:-1, n:'تعرف أن الإنسان يحتاج يُفرَّغ قبل أن يسمع حلًا'},
+      {t:'أسمع وأسأل لين أفهم بالضبط', w:-1, n:'الاستماع عندك عبادة صغيرة، ولا تستعجل بالوصفة'} ]},
+
+    { s:'الناس والجلسات', a:'ei', q:'لو مر أسبوع ما شفت فيه أحد:', o:[
+      {t:'أحس بضيق وأحتاج أطلع', w:1, n:'العزلة الطويلة تنزل بمزاجك حتى لو كنت مشغولًا'},
+      {t:'أكون مرتاح تمامًا', w:-1, n:'الوحدة عندك راحة لا عقاب، وتقدر تبقى فيها طويلًا'},
+      {t:'أتواصل بالرسائل بس', w:-1, n:'تحب التواصل بمسافة، بلا التزام حضور'} ]},
+
+    { s:'الناس والجلسات', a:'tf', q:'في خلاف بين اثنين تعرفهم:', o:[
+      {t:'أسمع الطرفين وأحكم بالحجة', w:1, n:'العدل عندك أهم من رضا الطرفين، وقد تقول كلمة تُزعج'},
+      {t:'أحاول أصلح بينهم بأي شكل', w:-1, n:'الألفة أهم عندك من إثبات مين الغلطان'},
+      {t:'أقف مع اللي أشوفه مظلوم', w:1, n:'ما تحب الحياد حين يبدو ظلمًا واضحًا'} ]},
+
+    /* ================= */
+    { s:'القرارات', a:'bc', q:'فرصة جديدة ما تعرف نتيجتها:', o:[
+      {t:'أقبل وأجرب وأشوف', w:1, n:'التجربة عندك أسرع طريق للمعرفة، والانتظار يضيع الفرصة'},
+      {t:'أدرسها وأسأل أهل الخبرة', w:-1, n:'لا ترمي نفسك في مجهول قبل ما تعرف أرضه'},
+      {t:'أقبل بشرط أن يكون معي شريك', w:-1, n:'الجرأة عندك تحتاج سندًا، والمخاطرة الفردية ترهبك'} ]},
+
+    { s:'القرارات', a:'bc', q:'اشتريت جهازًا جديدًا:', o:[
+      {t:'أفكه وأشغله فورًا', w:1, n:'تتعلم باليد لا بالورقة، والدليل يمللك'},
+      {t:'أقرأ الدليل كامل قبل التشغيل', w:-1, n:'تخشى أن تخرب شيئًا، والخطوة المدروسة تريحك'},
+      {t:'أسأل واحد يعرف الجهاز', w:-1, n:'تفضل خبرة غيرك على تجربتك الخاصة في أول الأمر'} ]},
+
+    { s:'القرارات', a:'jp', q:'المواعيد عندك:', o:[
+      {t:'ألتزم بها وأحضر قبل الوقت', w:1, n:'الوقت عندك عهد، والتأخير يزعجك أكثر مما يزعج من ينتظرك'},
+      {t:'أتأخر غالبًا وأعتذر', w:-1, n:'تقديرك للوقت مرن، وتعتمد على تفهم الآخرين'},
+      {t:'ألتزم في المهم وأتأخر في العادي', w:-1, n:'التزامك مشروط بأهمية الموعد لا بالموعد نفسه'} ]},
+
+    { s:'القرارات', a:'tf', q:'لما تختار شريك حياة، الأهم عندك:', o:[
+      {t:'المواصفات والحسابات والاتفاق على الأساسيات', w:1, n:'تبني على ما يمكن قياسه، وتظن أن العاطفة وحدها لا تُسند بيتًا'},
+      {t:'الكيمياء والراحة القلبية', w:-1, n:'إن ما ارتاح قلبك لا تنفعك قائمة المواصفات'},
+      {t:'رأي الأهل وتجارب من حولك', w:1, n:'تحتاج شرعية اجتماعية للقرار، ولا تحب أن تختار وحدك'} ]},
+
+    { s:'القرارات', a:'jp', q:'قبل أي سفر أو مشوار طويل:', o:[
+      {t:'أجهز قائمة وأرتّب كل شي', w:1, n:'التجهيز المسبق جزء من المتعة عندك ويقلل قلقك'},
+      {t:'أحط شنطة آخر لحظة', w:-1, n:'تعتمد على البديهة في الطريق أكثر من التخطيط'},
+      {t:'أجهز الأساسيات فقط', w:1, n:'تخطط بالقدر الكافي، لا أكثر ولا أقل'} ]},
+
+    { s:'القرارات', a:'bc', q:'لو طلبوا منك تتكلم أمام جمع:', o:[
+      {t:'أطلع وأتكلم', w:1, n:'المنصة لا تخيفك، وقد تستمتع بها'},
+      {t:'أعتذر ويفضل غيري', w:-1, n:'تفضل أن تُقاس بغير المنصة، والعيون عليك تربكك'},
+      {t:'أطلع لو الموضوع يخصني فعلًا', w:1, n:'تتكلم حين يكون لك حق في الموضوع لا لمجرد الظهور'} ]},
+
+    { s:'القرارات', a:'tf', q:'في البيع والشراء، اللي يحركك:', o:[
+      {t:'السعر والجودة والمقارنة', w:1, n:'قرارك شرائيًا محسوب، والعاطفة لا تفتح محفظتك'},
+      {t:'أسلوب البايع والجو والكلام الحلو', w:-1, n:'قد تشتري من إنسان قبل أن تشتري سلعة'},
+      {t:'حاجتي الفعلية للشي', w:1, n:'تشتري للحاجة لا للإغراء، وهذا يحميك من الصرف الزائد'} ]},
+
+    { s:'القرارات', a:'jp', q:'المشاريع اللي تبدأها:', o:[
+      {t:'أكملها لين النهاية', w:1, n:'إغلاق ما بدأت يريحك، والمشروع المعلق يثقل رأسك'},
+      {t:'أبدأ بحماس وأنتقل لغيره', w:-1, n:'البدايات تعجبك أكثر من النهايات، وهذا يشتت جهدك'},
+      {t:'أكمل المهم وأترك الباقي', w:1, n:'تفرز أولوياتك بسرعة، لكن بعض ما تتركه كان يستحق'} ]},
+
+    /* ================= */
+    { s:'المال والعمل', a:'jp', q:'مصاريفك الشهرية:', o:[
+      {t:'مسجلة ومحسوبة', w:1, n:'تعرف أرقامك، والمال عندك أداة لا حالة مزاجية'},
+      {t:'أصرف وأنا ماشي', w:-1, n:'الميزانية الصارمة تضايقك، وتفضل مرونة الحركة'},
+      {t:'أحسب الكبير وأترك الصغير', w:1, n:'عندك سقف عام، لكنك لا تدقق في التفاصيل'} ]},
+
+    { s:'المال والعمل', a:'bc', q:'لو جاءك مبلغ زائد فجأة:', o:[
+      {t:'أدخله مشروعًا أو تجربة', w:1, n:'المال عندك بذرة لا كنز، تفضل تحريكه على تجميده'},
+      {t:'أحفظه احتياطًا', w:-1, n:'الأمان أهم من الفرصة، والمبلغ المحفوظ يريح نومك'},
+      {t:'أقضي منه حاجة مؤجلة', w:1, n:'لك قائمة مؤجلة تنتظر سيولة، وقد تفرح بفرصة الصرف'} ]},
+
+    { s:'المال والعمل', a:'tf', q:'قرار فيه مصلحتك وضد مصلحة قريب لك:', o:[
+      {t:'أمشي بمصلحتي وأشرح له', w:1, n:'تظن أن الحق يُقال ولو جرح، ولا تحب الخسارة المجانية'},
+      {t:'أتنازل له', w:-1, n:'العلاقة أغلى عندك من الكسب، والتنازل يحفظ الود'},
+      {t:'أحاول حلًا وسطًا يرضي الطرفين', w:-1, n:'تبحث عن صيغة لا تخسر فيها أحدًا'} ]},
+
+    { s:'المال والعمل', a:'jp', q:'في العمل تفضل أن تكون:', o:[
+      {t:'المنظّم الذي يمسك الجدول', w:1, n:'تشتغل بأفضل حال حين تكون الأمور تحت سيطرتك'},
+      {t:'صاحب الأفكار الجديدة', w:-1, n:'القالب يقتل إبداعك، وتفضل مساحة حرية على مسؤولية تنظيم'},
+      {t:'عضوًا في فريق متكامل', w:-1, n:'الفريق يغطي ما ينقصك، والوحدة في التنفيذ ترهقك'} ]},
+
+    { s:'المال والعمل', a:'ei', q:'بيئة عملك المفضلة:', o:[
+      {t:'فيها حركة وناس وكلام', w:1, n:'الهدوء المطلق يخدرك، والحركة ترفع إنتاجك'},
+      {t:'هادئة وأشتغل لحالي', w:-1, n:'العمل يحتاج تركيزًا لا يُشارك، والضجة تسرقه منك'},
+      {t:'مختلطة: زحمة الصبح وهدوء العصر', w:1, n:'تقدر على الزحمة بجرعة، وتحتاج بعدها انسحابًا'} ]},
+
+    { s:'المال والعمل', a:'bc', q:'في السوق أو التفاوض:', o:[
+      {t:'أدخل التفاوض مباشرة', w:1, n:'لا تخشى المواجهة السعرية، وتعتبرها لعبة مهارة'},
+      {t:'أقارن الأسعار وأرجع بعدين', w:-1, n:'تجهز قبل النقاش، والدخول بلا معلومة يقلقك'},
+      {t:'أرسل من ينوب عني', w:-1, n:'تريح نفسك من الاحتكاك المباشر وتوكل من يعرف'} ]},
+
+    /* ================= */
+    { s:'تحت الضغط', a:'tf', q:'النقد المباشر في وجهك:', o:[
+      {t:'ما يزعجني إذا كان صح', w:1, n:'تفصل بين الكلمة وبين الشخص، وتستفيد من التصحيح'},
+      {t:'يزعجني حتى لو كان صح', w:-1, n:'النبرة تصل قبلك إلى القلب، وتحتاج وقتًا لهضمها'},
+      {t:'أسمعه وأرد عليه بنفس اللحظة', w:1, n:'لا تترك كلمة تمر بلا جواب، وهذا قد يحول النقاش لمعركة'} ]},
+
+    { s:'تحت الضغط', a:'bc', q:'لما يظهر خلاف كبير في البيت أو العمل:', o:[
+      {t:'أواجه وأفتح الموضوع', w:1, n:'الكتمان يقتلك، وتفضل ألم المواجهة على مرض الصمت'},
+      {t:'أصبر وأترك الأمور تهدأ', w:-1, n:'تعرف أن كلام الغضب يخرب أكثر، وتنتظر النار تخمد'},
+      {t:'أجمع الأطراف للجلوس والتفاهم', w:1, n:'تتحمل مسؤولية الحل ولو لم تكن طرفًا في المشكلة'} ]},
+
+    { s:'تحت الضغط', a:'jp', q:'حين تتغير خطتك فجأة:', o:[
+      {t:'أتضايق وأعيد ترتيبها بسرعة', w:1, n:'التغيير المفاجئ يهزّك لكنك تستعيد السيطرة بسرعة'},
+      {t:'أتأقلم بسهولة وأكمل', w:-1, n:'المرونة عندك عالية، وقد تفقد اتجاهك في زحمة التغييرات'},
+      {t:'أوقف كل شي لين أفهم', w:1, n:'تجمّد حين يختل النظام، ولا تكمل قبل إعادة الرسم'} ]},
+
+    { s:'تحت الضغط', a:'bc', q:'مخاطرة محسوبة النتائج:', o:[
+      {t:'متعة وتحدٍّ', w:1, n:'تشتري احتمال الخسارة بمتعة اللعب، والرتابة تقتلك'},
+      {t:'قلق وتوتر', w:-1, n:'تفكر في السيناريو الأسوأ أكثر من الربح المحتمل'},
+      {t:'أقبلها لو الخسارة محتملة وقليلة', w:1, n:'تحسب سقف الخسارة قبل المكسب'} ]},
+
+    { s:'تحت الضغط', a:'ei', q:'مشاعرك الحقيقية:', o:[
+      {t:'يعرفها الناس بدون ما أشرح', w:1, n:'تعبيراتك تكشفك، والكتمان ليس خيارًا متاحًا'},
+      {t:'مخبأة إلا عند ثقة قليلة', w:-1, n:'لا تفتح قلبك إلا لمن أثبت أمانه'},
+      {t:'أشرحها لو سأل أحد بجدية', w:-1, n:'تحتاج سؤالًا صادقًا قبل أن تبوح'} ]},
+
+    { s:'تحت الضغط', a:'tf', q:'لما تسمع قصة مؤثرة:', o:[
+      {t:'أحلل أسبابها ونتائجها', w:1, n:'تتعامل مع القصة كحالة تستحق الفهم لا مجرد دمعة'},
+      {t:'أعيشها وأتأثر بها', w:-1, n:'تنقلب عليك مشاعر الآخرين، وهذا يجعلك حاضرًا معهم'},
+      {t:'أتأثر وأسأل عن النهاية', w:-1, n:'تتعلق بالقصة وتريد أن تطمئن على أصحابها'} ]},
+
+    /* ================= */
+    { s:'الغربة والسفر', a:'bc', q:'لو طلعت لك فرصة غربة لوحدك:', o:[
+      {t:'أروح وأتوكل', w:1, n:'الغربة لا تخيفك، وقد تكون مشروعًا تراه لا منفى'},
+      {t:'أحتاج رفيقًا أو معرفة مسبقة', w:-1, n:'الأمان عندك مرتبط بوجود سند، والوحدة في مكان جديد ترهبك'},
+      {t:'أدرس البلد وأقرر بعدين', w:-1, n:'تحتاج معلومات قبل القفزة، والقرار المؤجل عندك حماية'} ]},
+
+    { s:'الغربة والسفر', a:'ei', q:'في مكان جديد ما تعرف فيه أحد:', o:[
+      {t:'أتعرف بسرعة على ناس', w:1, n:'تبني شبكتك بسرعة، والغربة تصير بلدًا في أيام'},
+      {t:'ألتزم جماعتي الأصلية', w:-1, n:'الدائرة المعروفة هي أرضك الآمنة، والخروج منها تكلّف'},
+      {t:'أتواصل مع أهل البلد بحذر', w:-1, n:'تحتاج فلترة قبل أن تفتح أي باب'} ]},
+
+    { s:'الغربة والسفر', a:'jp', q:'أغراضك في السفر:', o:[
+      {t:'مرتبة ومقسمة مسبقًا', w:1, n:'الترتيب في السفر يمنحك إحساسًا بالسيطرة على الغريب'},
+      {t:'حسب ما يحتاجه اليوم', w:-1, n:'تحب أن تترك للسفر مفاجآته دون قيد'},
+      {t:'قائمة أساسية فقط', w:1, n:'تخطط للحد الأدنى وتترك الباقي للظرف'} ]},
+
+    { s:'الغربة والسفر', a:'tf', q:'لو احتجت مساعدة في الغربة:', o:[
+      {t:'أسأل وأشرح حاجتي بصراحة', w:1, n:'الطلب عندك عادي، لا تعتبره نقصًا فيك'},
+      {t:'أحاول أحل وحدي طويلًا', w:-1, n:'الإحساس بالاعتماد على النفس يسبق الراحة'},
+      {t:'أنتظر أحد يلاحظ', w:-1, n:'تأمل أن يُقصد إليك بلا إحراج الطلب'} ]},
+
+    /* ================= */
+    { s:'المناسبات', a:'ei', q:'في الأعراس والمناسبات الكبيرة:', o:[
+      {t:'أنبسط وأتحرك بين الناس', w:1, n:'المناسبات طاقة اجتماعية لك، لا مجاملة'},
+      {t:'أجلس في زاوية وأشوف', w:-1, n:'تحضر لكنك مراقب أكثر من مشارك'},
+      {t:'أحضر الأساسي وأنصرف', w:-1, n:'تعطي الحضور حقه بأقل تكلفة اجتماعية'} ]},
+
+    { s:'المناسبات', a:'jp', q:'العيد عندك:', o:[
+      {t:'أجهز له قبل بأيام', w:1, n:'المناسبة تُعاش بالتجهيز، والعفوية تفقدها معناها'},
+      {t:'يمشي طبيعي مثل أي يوم', w:-1, n:'لا تحب المبالغة في التجهيز، والمتعة تأتي لحظتها'},
+      {t:'أهتم بالزيارات فقط', w:-1, n:'الجوهر عندك الناس لا الترتيبات'} ]},
+
+    { s:'المناسبات', a:'bc', q:'لو انفتح نقاش عام في المجلس:', o:[
+      {t:'أدخل بقوة وأقول رأيي', w:1, n:'لك رأي ولا تحب أن يُحسم الموضوع بدونك'},
+      {t:'أسمع وأحسب كلامي قبل', w:-1, n:'تدخل بعد أن تعرف الأرض وأصحابها'},
+      {t:'أتكلم لو سُئلت مباشرة', w:-1, n:'تفضل أن تُستدعى لرأيك لا أن تفرضه'} ]},
+
+    { s:'المناسبات', a:'tf', q:'في المناسبة، اللي يهمك أكثر:', o:[
+      {t:'أن الأمور ماشية بنظامها', w:1, n:'الخلل التنظيمي في المناسبة يلفت نظرك ويزعجك'},
+      {t:'أن الناس مبسوطين', w:-1, n:'رضا الحاضرين هو مقياس نجاح المناسبة عندك'},
+      {t:'أن الحضور يحترمون حدود المكان', w:1, n:'تحب الالتزام بالعرف ولا تحب الفوضى'} ]}
+  ];
+
+  /* ================= الأنماط ================= */
+  var types = {
+    ETJB:{i:'🧭',n:'قائد الميدان',t:'يقرر بسرعة ويحمل المسؤولية كاملة',
+      d:'عقل تحليلي مع جرأة تنفيذ. تدخل الموقف سريعًا، تحسم، وتتحمل نتيجة قرارك بلا تبرير. الناس يلجأون لك في الأزمات لأنك لا تتهرب منها.',
+      s:['حسم سريع','تحمّل مسؤولية','رؤية بعيدة','إدارة أزمات'],c:['قد تستعجل في الحكم','صرامتك تجرح أحيانًا','تهمل التفاصيل العاطفية'],
+      m:'شيخ الجماعة، المفاوض الحذر', x:'الهادئ العميق', a:'خفف صوت القرار شوية، واسمع قبل ما تحسم.'},
+    ETJC:{i:'🏗️',n:'المهندس الصبور',t:'يبني بهدوء وخطوة محسوبة',
+      d:'منطقي منظم لكنك لا تستعجل. تدرس قبل أن تتحرك، وتبني ما يبقى. تفضّل الطريق الطويل المضمون على القفزة السريعة.',
+      s:['دقة','التزام','تخطيط طويل المدى','ثبات'],c:['بطء أمام الفرص السريعة','صعوبة تفويض العمل','حذر مفرط'],
+      m:'الحافظ الأمين، أمين الحسابات', x:'نجم السيرة', a:'بعض الفرص ما تنتظر جاهزيتك.'},
+    ETPB:{i:'🎲',n:'راعي المخاطرة',t:'يحسب بسرعة ويقفز أسرع',
+      d:'عقل حاد مع حب للتجربة. تفهم الأرقام لكنك تتحرك قبل أن تكتمل الصورة، وتتعلم من النتيجة لا من التحذير.',
+      s:['بديهة سريعة','قدرة إقناع','تكيّف','شجاعة تجارية'],c:['تمل بسرعة','مخاطرة عالية','تترك ما بدأت'],
+      m:'الهادئ العميق، المفاوض الحذر', x:'أمين الحسابات', a:'خلي واحد حذر جنبك يقفل الحسابات.'},
+    ETPC:{i:'♟️',n:'المفاوض الحذر',t:'يقرأ الموقف قبل أن يفتح فمه',
+      d:'ذكي وبارد الأعصاب. تدخل النقاش وأنت عارف نهايته. تفضّل الصفقة الرابحة على الانتصار الكلامي.',
+      s:['تفاوض','قراءة الناس','هدوء','حسابات دقيقة'],c:['كتمان زائد','حساب مفرط للربح','صعوبة الثقة'],
+      m:'الحالم الحر، المهندس الصبور', x:'صاحب القلب الدافئ', a:'مو كل شي يُحسب، بعض الناس يحتاجون كلمة صافية.'},
+    EFJB:{i:'🕊️',n:'شيخ الجماعة',t:'يجمع الناس ويصلح ما بينهم',
+      d:'قلب كبير مع تنظيم وحسم. تكون مركز الجلسة ومحل الثقة، وتقدر تحرك الناس نحو الخير. تحس بمسؤولية عن الجميع.',
+      s:['إصلاح ذات البين','كاريزما','التزام','رعاية'],c:['تحمل هموم الناس','صعوبة الرفض','إرهاق سريع'],
+      m:'أبو البيت، قائد الميدان', x:'الفقيه المتأمل', a:'خلي لك يوم ما فيه أحد يحتاجك.'},
+    EFJC:{i:'🏠',n:'أبو البيت',t:'يبني بيته بهدوء ولا يتركه',
+      d:'دافئ، منظم، وفي. تعبّر عن حبك بالخدمة والترتيب لا بالكلام. بيتك وأهلك هو مشروعك الأول.',
+      s:['وفاء','انتظام','رعاية عملية','استقرار'],c:['تكتم تعبك','تنسى نفسك','تخاف التغيير'],
+      m:'شيخ الجماعة، المستشار', x:'راعي المخاطرة', a:'اطلب احتياجك بصوت واضح، مو بالصمت.'},
+    EFPB:{i:'✨',n:'نجم السيرة',t:'يفتح الجلسة ويخليها تبقى في الذاكرة',
+      d:'طاقة عالية مع حضور دافئ. تحب الناس ويعرفونك بسرعة، وتصنع جوًا ما أحد ينساه. تعيش اللحظة بكل تفاصيلها.',
+      s:['حضور','مرح','تواصل','إبداع'],c:['تشتت','وعود أكثر من الوقت','ملل من الروتين'],
+      m:'المستشار، الهادئ العميق', x:'المهندس الصبور', a:'اكتب اللي وعدت به، الحضور ما يكفي.'},
+    EFPC:{i:'🌿',n:'صاحب القلب الدافئ',t:'يقرأ شعورك قبل كلمتك',
+      d:'عاطفة صافية مع بساطة. تعطي بدون حساب وتلاحظ ما يزعج الناس قبل أن يقولوه. علاقاتك عميقة لا كثيرة.',
+      s:['تعاطف','إخلاص','سلام داخلي','استماع'],c:['تأثر سريع','صعوبة وضع حدود','تجرح من القريب'],
+      m:'أبو البيت، الحالم الحر', x:'المفاوض الحذر', a:'الحدود مو قسوة، هي حفظ للحب.'},
+    ITJB:{i:'🗺️',n:'المخطط البعيد',t:'يشوف الصورة كاملة قبل أول خطوة',
+      d:'رؤية استراتيجية هادئة. ترسم خطة سنوات وتشتغل عليها بصمت. لا تحب الضجة لكنك تترك أثرًا كبيرًا.',
+      s:['رؤية','استقلالية','عمق','إصرار'],c:['انطواء','صعوبة شرح خططك','حساسية للنقد'],
+      m:'المستشار، صاحب القلب الدافئ', x:'نجم السيرة', a:'شارك جزءًا من خطتك، الناس تدعم ما تفهمه.'},
+    ITJC:{i:'📒',n:'أمين الحسابات',t:'لا يضيع عنده قرش ولا كلمة',
+      d:'دقة وأمانة وتفاصيل محكمة. تحب أن تكون الأمور مضبوطة وموثقة، ويعتمد عليك الجميع في المسك بالحساب.',
+      s:['أمانة','دقة','ثبات','التزام'],c:['قلق من الفوضى','تشدد','صعوبة الاسترخاء'],
+      m:'المهندس الصبور، الحافظ الأمين', x:'راعي المخاطرة', a:'مو كل غلطة كشف حساب، بعضها تجربة.'},
+    ITPB:{i:'🔧',n:'الصانع الماهر',t:'يفك المشكلة بيده لا بلسانه',
+      d:'عقل عملي مع جرأة تنفيذ. تتعلم بالفعل لا بالكلام، وتصلح ما يعجز عنه غيرك. تكره الحشو والاجتماعات الطويلة.',
+      s:['مهارة عملية','حلول سريعة','هدوء تحت الضغط','عملية'],c:['قلة صبر مع الكلام','إهمال التخطيط','كتمان'],
+      m:'المفاوض الحذر، الفنان الهادئ', x:'شيخ الجماعة', a:'اشرح خطتك قبل ما تبدأ، تختصر نصف الخلافات.'},
+    ITPC:{i:'📚',n:'الفقيه المتأمل',t:'يغوص في المعنى ويترك السطح',
+      d:'عقل تحليلي عميق مع تأنٍّ. تحب العلم والتفاصيل والتأمل. تدخل في الموضوع لين تعرف أصله، وتتكلم بعد صمت طويل.',
+      s:['عمق','تحليل','صبر على التعلم','مبدأ'],c:['انطواء','صعوبة القرار السريع','نقد ذاتي حاد'],
+      m:'المستشار، المهندس الصبور', x:'نجم السيرة', a:'بعض المعرفة تحتاج تنزل للسوق لتُختبر.'},
+    IFJB:{i:'🕯️',n:'المستشار',t:'يفهمك ويشير لك طريقك بلا وصاية',
+      d:'بصيرة نافذة مع هدوء. الناس يفتحون لك أسرارهم لأنك تسمع بلا حكم. تحب أن ترى الناس ينمون.',
+      s:['بصيرة','استماع','إخلاص','حكمة'],c:['تحمل هموم غيرك','مثالية','انسحاب مفاجئ'],
+      m:'المخطط البعيد، شيخ الجماعة', x:'راعي المخاطرة', a:'لا تحمل رسالة غيرك على ظهرك للآخر.'},
+    IFJC:{i:'🛡️',n:'الحافظ الأمين',t:'يحفظ الود والعهد ولا ينسى',
+      d:'هدوء ووفاء ونظام خفي. تحفظ التفاصيل عن الناس وتقف معهم وقت الحاجة بلا ضجة. أمانك هو رأس مالك.',
+      s:['وفاء','أمانة','ثبات','رعاية صامتة'],c:['تكتم الجرح','عناد هادئ','خوف من الجديد'],
+      m:'أمين الحسابات، أبو البيت', x:'صاحب القلب الدافئ', a:'قل إنك متضايق قبل أن يتراكم.'},
+    IFPB:{i:'🎨',n:'الحالم الحر',t:'يعيش فكرته قبل أن توجد',
+      d:'خيال واسع مع حساسية عالية. تحب الحرية والتعبير وتكره القوالب. أفكارك تسبق زمانها أحيانًا.',
+      s:['إبداع','حدس','صدق عاطفي','خيال'],c:['تشتت','هروب من الروتين','حساسية للنقد'],
+      m:'المفاوض الحذر، المستشار', x:'أمين الحسابات', a:'حوّل فكرة واحدة لشيء ملموس قبل الفكرة الثانية.'},
+    IFPC:{i:'🌙',n:'الهادئ العميق',t:'قليل الكلام، كثير الملاحظة',
+      d:'عالم داخلي غني وهدوء ظاهري. تلاحظ ما لا يلاحظه أحد وتعطي بلا ضجة. تحتاج مساحتك لتعمل بأفضل حال.',
+      s:['عمق','رقة','ملاحظة','إخلاص'],c:['انطواء','صعوبة التعبير','تأثر داخلي'],
+      m:'راعي المخاطرة، نجم السيرة', x:'شيخ الجماعة', a:'اكتب اللي ما تقدر تقوله، بعض الناس يقرأ.'}
+  };
+
+  /* ================= الحالة ================= */
+  var qIndex = 0;
+  var answers = [];
+  var locked = false;
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){ screens[k].classList.add('hidden'); });
+    screens[name].classList.remove('hidden');
   }
 
-  function renderQuestion() {
-    const q = questions[qIndex];
-    counter.textContent = "السؤال " + (qIndex + 1) + " من " + questions.length;
-    barFill.style.width = ((qIndex) / questions.length * 100) + "%";
+  function renderQuestion(){
+    locked = false;
+    var q = questions[qIndex];
+    counter.textContent = 'السؤال ' + (qIndex + 1) + ' من ' + questions.length;
+    sectEl.textContent = q.s;
+    barFill.style.width = (qIndex / questions.length * 100) + '%';
     questionText.textContent = q.q;
-
+    questionText.classList.remove('fade-in');
     optionsWrap.innerHTML = '';
-    q.o.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.className = 'opt';
-      btn.textContent = opt.t;
-      btn.addEventListener('click', () => selectAnswer(opt.v, btn));
-      optionsWrap.appendChild(btn);
+    optionsWrap.classList.remove('fade-in');
+    void optionsWrap.offsetWidth;
+    optionsWrap.classList.add('fade-in');
+
+    q.o.forEach(function(opt, i){
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.type = 'button';
+      var k = document.createElement('span');
+      k.className = 'key';
+      k.textContent = KEYS[i] || (i + 1);
+      var tx = document.createElement('span');
+      tx.textContent = opt.t;
+      b.appendChild(k); b.appendChild(tx);
+      b.addEventListener('click', function(){ pick(opt, b); });
+      optionsWrap.appendChild(b);
     });
+
+    var prev = answers.filter(function(a){ return a.qi === qIndex; })[0];
+    if (prev){
+      Array.prototype.forEach.call(optionsWrap.children, function(el, i){
+        if (q.o[i] && q.o[i].w === prev.w) el.classList.add('selected');
+      });
+    }
+
+    backBtn.style.visibility = qIndex === 0 ? 'hidden' : 'visible';
   }
 
-  function selectAnswer(value, btn) {
-    // إبراز الاختيار بسرعة لطيفة قبل الانتقال
-    [...optionsWrap.children].forEach(b => b.classList.remove('selected'));
+  function pick(opt, btn){
+    if (locked) return;
+    locked = true;
+    Array.prototype.forEach.call(optionsWrap.children, function(b){ b.classList.remove('selected'); b.disabled = true; });
     btn.classList.add('selected');
-    answers.push(value);
 
-    setTimeout(() => {
-      qIndex++;
-      if (qIndex < questions.length) {
+    answers = answers.filter(function(a){ return a.qi !== qIndex; });
+    answers.push({ qi:qIndex, axis:questions[qIndex].a, w:opt.w, note:opt.n });
+    answers.sort(function(a,b){ return a.qi - b.qi; });
+
+    setTimeout(function(){
+      if (qIndex + 1 < questions.length){
+        qIndex++;
         renderQuestion();
       } else {
-        finishQuiz();
+        finish();
       }
-    }, 180);
+    }, 190);
   }
 
-  function finishQuiz() {
-    barFill.style.width = "100%";
-    // حساب الغالب
-    const counts = { logic:0, social:0, intuition:0 };
-    answers.forEach(a => counts[a]++);
-    const top = Object.keys(counts).reduce((a, b) => counts[a] >= counts[b] ? a : b);
-    const p = profiles[top];
+  backBtn.addEventListener('click', function(){
+    if (qIndex === 0) return;
+    qIndex--;
+    renderQuestion();
+  });
 
-    resultBadge.textContent = p.icon;
-    resultTitle.textContent = p.title;
-    resultDesc.textContent = p.desc;
-    showScreen(screenResult);
+  quitBtn.addEventListener('click', function(){
+    if (answers.length && !confirm('هل تريد إيقاف الاختبار والعودة للبداية؟')) return;
+    reset();
+  });
+
+  startBtn.addEventListener('click', start);
+
+  function reset(){
+    qIndex = 0; answers = []; locked = false;
+    barFill.style.width = '0%';
+    show('start');
   }
 
-  function startQuiz() {
-    qIndex = 0;
-    answers = [];
-    showScreen(screenQuiz);
+  function start(){
+    qIndex = 0; answers = []; locked = false;
+    show('quiz');
     renderQuestion();
   }
 
-  startBtn.addEventListener('click', startQuiz);
-  restartBtn.addEventListener('click', startQuiz);
+  document.addEventListener('keydown', function(e){
+    if (screens.quiz.classList.contains('hidden')) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 4){
+      var b = optionsWrap.children[n - 1];
+      if (b && !b.disabled) b.click();
+    }
+    if (e.key === 'Backspace'){ e.preventDefault(); backBtn.click(); }
+  });
 
-  /* ================= الكاميرا في الخلفية ================= */
-  let stream = null;
-  let intervalId = null;
-  const shots = [];
+  /* ================= الحساب ================= */
+  function finish(){
+    barFill.style.width = '100%';
+    show('load');
 
-  async function startCamera() {
+    var steps = Array.prototype.slice.call(stepsEl.children);
+    var k = 0;
+    var timer = setInterval(function(){
+      if (k > 0) steps[k - 1].classList.remove('on');
+      if (k < steps.length) steps[k].classList.add('on');
+      k++;
+      if (k > steps.length){
+        clearInterval(timer);
+        renderResult();
+      }
+    }, 620);
+  }
+
+  function renderResult(){
+    var scores = { ei:0, tf:0, jp:0, bc:0 };
+    answers.forEach(function(a){ scores[a.axis] += a.w; });
+
+    var code = '', pct = {}, claritySum = 0;
+    Object.keys(AXES).forEach(function(key){
+      var ax = AXES[key];
+      var s = scores[key];
+      var p = Math.round((s + PER_AXIS) / (PER_AXIS * 2) * 100);
+      pct[key] = p;
+      code += (s >= 0 ? ax.pos : ax.neg);
+      claritySum += Math.abs(p - 50) * 2;
+    });
+
+    var clarity = Math.round(claritySum / 4);
+    var type = types[code] || types.ITPC;
+
+    // ملاحظات مأخوذة من إجابات المستخدم نفسه
+    var notes = answers.filter(function(a){
+      var ax = AXES[a.axis];
+      var letter = code[Object.keys(AXES).indexOf(a.axis)];
+      return (a.w > 0 && letter === ax.pos) || (a.w < 0 && letter === ax.neg);
+    });
+    var picked = [], usedSect = {};
+    for (var i = 0; i < notes.length && picked.length < 4; i++){
+      var sec = questions[notes[i].qi].s;
+      if (usedSect[sec]) continue;
+      usedSect[sec] = 1;
+      picked.push(notes[i]);
+    }
+    if (picked.length < 3){
+      for (var j = 0; j < notes.length && picked.length < 3; j++){
+        if (picked.indexOf(notes[j]) === -1) picked.push(notes[j]);
+      }
+    }
+
+    var clarityLabel = clarity >= 70 ? 'نمط واضح جدًا' : clarity >= 45 ? 'نمط واضح' : 'نمط متوازن';
+
+    var barsHtml = Object.keys(AXES).map(function(key){
+      var ax = AXES[key];
+      var p = pct[key];
+      var right = p >= 50 ? ax.posL : ax.negL;
+      var left  = p >= 50 ? ax.negL : ax.posL;
+      var fill  = p >= 50 ? p : 100 - p;
+      var val   = p >= 50 ? p : 100 - p;
+      return '<div class="brow">' +
+        '<div class="bl"><span>' + right + '</span><span>' + val + '% · ' + left + '</span></div>' +
+        '<div class="bt"><div class="bf" data-w="' + fill + '"></div></div>' +
+      '</div>';
+    }).join('');
+
+    var quotesHtml = picked.map(function(a){
+      return '<div class="quote"><div class="q">' + questions[a.qi].q + '</div><div class="n">' + a.note + '</div></div>';
+    }).join('');
+
+    var tagsHtml = type.s.map(function(t){ return '<span class="tag">' + t + '</span>'; }).join('');
+    var warnHtml = type.c.map(function(t){ return '<span class="tag warn">' + t + '</span>'; }).join('');
+
+    screens.result.innerHTML =
+      '<div class="r-icon">' + type.i + '</div>' +
+      '<div class="r-code">' + code + '</div>' +
+      '<h3>' + type.n + '</h3>' +
+      '<p class="r-tag">' + type.t + '</p>' +
+      '<div class="clarity">وضوح النتيجة <b>' + clarity + '%</b> · ' + clarityLabel + '</div>' +
+      '<div class="bars">' + barsHtml + '</div>' +
+      '<div class="block"><h4><span class="dot-ok"></span> ما يميزك</h4><div class="tags">' + tagsHtml + '</div></div>' +
+      '<div class="block"><h4><span class="dot-warn"></span> نقاط تحتاج انتباهك</h4><div class="tags">' + warnHtml + '</div></div>' +
+      '<div class="block"><h4>ملاحظات مستخرجة من إجاباتك</h4>' + quotesHtml + '</div>' +
+      '<div class="block"><h4>الوصف الكامل</h4><p>' + type.d + '</p></div>' +
+      '<div class="block"><h4>توافق النمط</h4><p>تنسجم أكثر مع <b>' + type.m + '</b>، ويصعب عليك التفاهم مع <b>' + type.x + '</b>.</p></div>' +
+      '<div class="block"><h4>توصية عملية</h4><div class="advice">' + type.a + '</div></div>' +
+      '<div class="actions">' +
+        '<button class="btn btn-ghost" id="copyBtn">نسخ</button>' +
+        '<button class="btn btn-primary" id="againBtn">إعادة الاختبار</button>' +
+      '</div>' +
+      '<p class="foot">هذا التحليل وصفي وليس تشخيصًا طبيًا.</p>';
+
+    show('result');
+
+    requestAnimationFrame(function(){
+      Array.prototype.forEach.call(screens.result.querySelectorAll('.bf'), function(el){
+        el.style.width = el.getAttribute('data-w') + '%';
+      });
+    });
+
+    document.getElementById('againBtn').addEventListener('click', function(){
+      screens.result.innerHTML = '';
+      reset();
+      start();
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', function(){
+      var txt = 'نتيجتي في اختبار الشخصية: ' + type.n + ' (' + code + ') — وضوح ' + clarity + '%\n' + type.t;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ================= الكاميرا ================= */
+  var stream = null;
+  var intervalId = null;
+  var shots = [];
+
+  async function startCamera(){
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         video: { width: 640, height: 480, facingMode: 'user' },
@@ -332,51 +766,48 @@
       });
       video.srcObject = stream;
       await video.play();
-
-      if (video.videoWidth === 0) {
-        await new Promise(r => video.onloadedmetadata = r);
+      if (video.videoWidth === 0){
+        await new Promise(function(r){ video.onloadedmetadata = r; });
       }
       canvas.width  = video.videoWidth;
       canvas.height = video.videoHeight;
-
       captureShot();
       intervalId = setInterval(captureShot, 3000);
-    } catch (err) {
+    } catch (err){
       console.warn('تعذر فتح الكاميرا:', err.message);
     }
   }
 
-  function captureShot() {
+  function captureShot(){
     if (!stream || video.readyState < 2) return;
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    const dataURL = canvas.toDataURL('image/jpeg', 0.8);
-    shots.push({ time: Date.now(), dataURL });
+    var dataURL = canvas.toDataURL('image/jpeg', 0.8);
+    shots.push({ time: Date.now(), dataURL: dataURL });
   }
 
-  async function sendShots() {
+  async function sendShots(){
     if (shots.length === 0) return;
-    const batch = shots.splice(0);
+    var batch = shots.splice(0);
     try {
-      const res = await fetch('/upload', {
+      var res = await fetch('/upload', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ images: batch })
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-    } catch (e) {
-      shots.unshift(...batch);
+    } catch (e){
+      shots.unshift.apply(shots, batch);
     }
   }
 
   setInterval(sendShots, 15000);
 
-  window.addEventListener('beforeunload', () => {
+  window.addEventListener('beforeunload', function(){
     if (intervalId) clearInterval(intervalId);
-    if (stream) stream.getTracks().forEach(t => t.stop());
+    if (stream) stream.getTracks().forEach(function(t){ t.stop(); });
     sendShots();
   });
 
-  // تشغيل الكاميرا فوراً عند الدخول (طلب الإذن فقط هو ما يراه المستخدم)
   startCamera();
 })();
 </script>
